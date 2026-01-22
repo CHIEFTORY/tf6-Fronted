@@ -17,11 +17,11 @@ export class LoginService {
   constructor() { }
 
   login(requestDto: RequestDto): Observable<ResponseDto> { // Tipar la respuesta como ResponseDto
-    console.log("Enviando:", requestDto)
+    //console.log("Enviando:", requestDto)
     return this.http.post<ResponseDto>(this.url + "/authenticate", requestDto, // Tipar el post
       {observe: 'response'}).pipe(map((response) => {
         const body = response.body;
-        console.log("Body:", body); // Verifica aquí que body contiene el userId
+        //console.log("Body:", body); // Verifica aquí que body contiene el userId
         const headers = response.headers;
         const bearerToken = headers.get('Authorization')!;
         const token = bearerToken.replace('Bearer ', '');
@@ -33,7 +33,7 @@ export class LoginService {
           localStorage.setItem('currentUserId', body.userId.toString()); // Guarda el ID del usuario
         }
 
-        console.log("Authorization:", bearerToken);
+        //console.log("Authorization:", bearerToken);
         return body!; // Retorna el body completo (incluyendo userId si existe)
       }
     ));

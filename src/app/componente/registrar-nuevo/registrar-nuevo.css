@@ -110,13 +110,7 @@ mat-form-field button.mat-icon-button:hover {
   color: #388e3c;
   text-decoration: underline;
 }
-mat-icon {
-  display: inline-block !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-  color: #4CAF50 !important;
-  font-family: 'Material Icons' !important;
-}
+
 
 
 /* Responsive */
@@ -131,3 +125,39 @@ mat-icon {
     margin-bottom: 20px;
   }
 }
+/* ✅ Quitar el fondo verde y el cuadrito del botón del ojo */
+mat-form-field button[mat-icon-button] {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 50% !important;
+}
+/* ✅ Forzar icono (SVG) del ojo en negro */
+::ng-deep .mat-mdc-form-field-icon-suffix mat-icon svg {
+  fill: #000 !important;
+}
+
+/* ✅ Por si está aplicando color/opacity raro */
+::ng-deep .mat-mdc-form-field-icon-suffix mat-icon {
+  color: #000 !important;
+  opacity: 1 !important;
+}
+
+/* ✅ Snackbars */
+::ng-deep .snack-success {
+  background: #2e7d32 !important;
+  color: #fff !important;
+  font-weight: 600;
+}
+
+::ng-deep .snack-error {
+  background: #c62828 !important;
+  color: #fff !important;
+  font-weight: 600;
+}
+
+::ng-deep .snack-info {
+  background: #1565c0 !important;
+  color: #fff !important;
+  font-weight: 600;
+}
+

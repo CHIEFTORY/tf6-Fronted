@@ -1,55 +1,53 @@
 // src/app/components/progreso-nuevo/progreso-nuevo.ts
 
-import {Component, inject} from '@angular/core';
-import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
+import { Component, inject } from '@angular/core';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 
-import {ActivatedRoute, Router} from '@angular/router';
-import {ProgresoService} from '../../services/progreso-service';
-import {Progreso} from '../../model/progreso';
-import {CursoService} from '../../services/curso-service';
-import {Curso} from '../../model/curso';
+import { ActivatedRoute, Router } from '@angular/router';
+import { ProgresoService } from '../../services/progreso-service';
+import { Progreso } from '../../model/progreso';
+import { CursoService } from '../../services/curso-service';
+import { Curso } from '../../model/curso';
 
-import {MatCard, MatCardContent, MatCardTitle} from '@angular/material/card';
-import {MatFormField, MatHint, MatInput, MatInputModule, MatLabel, MatSuffix} from '@angular/material/input';
-import {MatSelect} from '@angular/material/select';
-import {MatNativeDateModule, MatOption} from '@angular/material/core';
-import {MatButton} from '@angular/material/button';
+import { MatCard, MatCardContent, MatCardTitle } from '@angular/material/card';
+import { MatFormField, MatHint, MatInput, MatInputModule, MatLabel } from '@angular/material/input';
+import { MatSelect } from '@angular/material/select';
+import { MatNativeDateModule, MatOption } from '@angular/material/core';
+import { MatButton } from '@angular/material/button';
 import {
   MatDatepicker,
   MatDatepickerInput,
   MatDatepickerModule,
   MatDatepickerToggle
 } from '@angular/material/datepicker';
-import {User} from '../../model/user';
-import {UsuarioService} from '../../services/usuario-service';
-import {MatDialog} from '@angular/material/dialog';
-import {ConfirmDialog} from '../confirm-dialog/confirm-dialog';
 
+import { User } from '../../model/user';
+import { UsuarioService } from '../../services/usuario-service';
+import { ConfirmClickDirective } from '../../directive/confirm-click.directive';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-progreso-nuevo',
+  standalone: true,
   imports: [
-
     MatCard,
+    ConfirmClickDirective,
     MatCardTitle,
     MatCardContent,
     ReactiveFormsModule,
-    MatFormField,
     MatFormField,
     MatLabel,
     MatInput,
     MatHint,
     MatDatepickerToggle,
     MatDatepicker,
-    MatFormField,
-    MatInputModule,//add
-    MatNativeDateModule,//add
+    MatInputModule,
+    MatNativeDateModule,
     MatDatepickerModule,
     MatOption,
     MatSelect,
     MatDatepickerInput,
-    MatButton,
-
+    MatButton
   ],
   templateUrl: './progreso-nuevo.html',
   styleUrl: './progreso-nuevo.css'
@@ -57,31 +55,32 @@ import {ConfirmDialog} from '../confirm-dialog/confirm-dialog';
 export class ProgresoNuevo {
 
   progresoForm: FormGroup;
+
   fb = inject(FormBuilder);
   progresoService: ProgresoService = inject(ProgresoService);
   usuarioService: UsuarioService = inject(UsuarioService);
   cursoService: CursoService = inject(CursoService);
-  lista: Curso[] = [];
-  curso: Curso = new Curso();
 
   route: ActivatedRoute = inject(ActivatedRoute);
   router = inject(Router);
 
+  snackBar: MatSnackBar = inject(MatSnackBar);
+
+  lista: Curso[] = [];
+  curso: Curso = new Curso();
+
   public idCursoSelecionado: number = 0;
   id: number = 0;
   edition: boolean = false;
-  disabled="true"
-  dialog = inject(MatDialog);
-
 
   loggedInUserUsername: string | null = null;
-  loggedInUserId: number | null = null; // Puede ser null si no se encuentra en localStorage
+  loggedInUserId: number | null = null;
 
   constructor() {
     this.progresoForm = this.fb.group({
-      id : [''],
+      id: [''],
       estado: ['', Validators.required],
-      fechaInscripcion : ['', Validators.required],
+      fechaInscripcion: ['', Validators.required],
       curso: ['', Validators.required],
       user: [''],
       userUsername: [''],
@@ -90,6 +89,7 @@ export class ProgresoNuevo {
 
   ngOnInit() {
     this.loadLista();
+
     this.route.params.subscribe(data => {
       this.id = data['id'];
       this.edition = data['id'] != null;
@@ -100,6 +100,7 @@ export class ProgresoNuevo {
 
     this.loggedInUserUsername = localStorage.getItem('username');
     const userIdString = localStorage.getItem('userId');
+
     if (userIdString) {
       this.loggedInUserId = parseInt(userIdString, 10);
     }
@@ -108,14 +109,13 @@ export class ProgresoNuevo {
       userUsername: this.loggedInUserUsername,
     });
 
-    // Deshabilitar solo el campo de visualización
     this.progresoForm.get('userUsername')?.disable();
 
-    // 👇 Establecer la fecha actual automáticamente SOLO si NO estamos en edición
+    // Fecha automática si NO estamos en edición
     if (!this.edition) {
       const fechaActual = new Date();
       this.progresoForm.patchValue({ fechaInscripcion: fechaActual });
-      this.progresoForm.get('fechaInscripcion')?.disable(); // Si quieres que no sea editable
+      this.progresoForm.get('fechaInscripcion')?.disable();
     }
   }
 
@@ -126,6 +126,12 @@ export class ProgresoNuevo {
       },
       error: error => {
         console.log(error);
+        this.snackBar.open('❌ Error al cargar cursos', 'Cerrar', {
+          duration: 2500,
+          verticalPosition: 'top',
+          horizontalPosition: 'center',
+          panelClass: ['snackbar-error']
+        });
       }
     });
   }
@@ -134,43 +140,59 @@ export class ProgresoNuevo {
     this.progresoService.listId(this.id).subscribe({
       next: (data: Progreso) => {
         console.log("Datos de la matricula a editar:", data);
+
         this.progresoForm.patchValue({
           estado: data.estado,
           fechaInscripcion: data.fechaInscripcion,
           curso: data.curso?.id,
-          // Al cargar para edición, si data.user?.id es number, está bien.
-          // Si es null/undefined, debes decidir si el campo userUsername debe mostrar "N/A"
-          // o si este caso es imposible.
           userUsername: data.user?.username
         });
-        // Si el user cargado para edición tiene un ID, y no es el loggedInUserId,
-        // esto implicaría que se está editando la matrícula de otro usuario.
-        // Asegúrate de que la lógica de tu aplicación permite esto o lo restringe.
-        // Para este caso, mantenemos la lógica de que el usuario logeado es el único relevante para la edición.
+
         if (data.user?.id) {
           this.loggedInUserId = data.user.id;
         }
       },
       error: (err) => {
-        console.error("Error al cargar la leccion para editar:", err);
+        console.error("Error al cargar matricula para editar:", err);
+        this.snackBar.open('❌ Error al cargar matrícula', 'Cerrar', {
+          duration: 2500,
+          verticalPosition: 'top',
+          horizontalPosition: 'center',
+          panelClass: ['snackbar-error']
+        });
       }
     });
   }
 
+  // ✅ IMPORTANTE:
+  // Este método se ejecuta SOLO después del (confirmed) del directive
+  // NO debe tener ConfirmDialog ni confirm() aquí.
   onSubmit() {
     const formValue = this.progresoForm.getRawValue();
 
+    // Validación
     if (!this.edition && !this.progresoForm.valid) {
-      alert('Por favor, complete todos los campos requeridos para la matrícula.');
       this.progresoForm.markAllAsTouched();
+      this.snackBar.open('⚠️ Completa todos los campos requeridos', 'Cerrar', {
+        duration: 2500,
+        verticalPosition: 'top',
+        horizontalPosition: 'center',
+        panelClass: ['snackbar-warning']
+      });
       return;
     }
 
     if (this.loggedInUserId === null) {
-      alert('Error: No se pudo obtener el ID del usuario logeado. Por favor, asegúrese de haber iniciado sesión correctamente.');
+      this.snackBar.open('❌ No se encontró el usuario logeado (userId)', 'Cerrar', {
+        duration: 2500,
+        verticalPosition: 'top',
+        horizontalPosition: 'center',
+        panelClass: ['snackbar-error']
+      });
       return;
     }
 
+    // Mapear Progreso
     const progreso = new Progreso();
     progreso.id = formValue.id;
     progreso.estado = formValue.estado;
@@ -182,47 +204,61 @@ export class ProgresoNuevo {
     progreso.user = new User();
     progreso.user.id = this.loggedInUserId;
 
-    // 🧠 Mostramos el diálogo antes de ejecutar
-    const mensajeConfirmacion = this.edition
-      ? '¿Deseas actualizar el progreso de este curso?'
-      : '¿Deseas confirmar la matrícula a este curso?';
+    if (!this.edition) {
+      // Insertar
+      this.progresoService.insert(progreso).subscribe({
+        next: (data: Progreso) => {
+          this.progresoService.actualizarLista();
+          console.log("Progreso agregado:", data);
 
-    const dialogRef = this.dialog.open(ConfirmDialog, {
-      data: { message: mensajeConfirmacion }
-    });
-
-    dialogRef.afterClosed().subscribe(result => {
-      if (result) {
-        if (!this.edition) {
-          this.progresoService.insert(progreso).subscribe({
-            next: (data: Progreso) => {
-              this.progresoService.actualizarLista();
-              console.log("Progreso agregado exitosamente:", data);
-              alert('¡Curso matriculado exitosamente!');
-              this.router.navigate(['/MisCursos']);
-            },
-            error: (err) => {
-              console.error("Error al matricular el curso:", err);
-              alert('Ya estás matriculado en este curso.');
-            }
+          this.snackBar.open('✅ Curso matriculado exitosamente', 'Cerrar', {
+            duration: 2200,
+            verticalPosition: 'top',
+            horizontalPosition: 'center',
+            panelClass: ['snackbar-success']
           });
-        } else {
-          this.progresoService.update(progreso).subscribe({
-            next: (data: Progreso) => {
-              this.progresoService.actualizarLista();
-              console.log("Progreso actualizado exitosamente:", data);
-              alert('¡Progreso actualizado exitosamente!');
-              this.router.navigate(['/progreso']);
-            },
-            error: (err) => {
-              console.error("Error al actualizar progreso:", err);
-              alert('Error al actualizar progreso. Por favor, inténtelo de nuevo.');
-            }
+
+          this.router.navigate(['/MisCursos']);
+        },
+        error: (err) => {
+          console.error("Error al matricular:", err);
+
+          this.snackBar.open('⚠️ Ya estás matriculado en este curso', 'Cerrar', {
+            duration: 2500,
+            verticalPosition: 'top',
+            horizontalPosition: 'center',
+            panelClass: ['snackbar-warning']
           });
         }
-      } else {
-        console.log('El usuario canceló la operación.');
-      }
-    });
+      });
+
+    } else {
+      // Actualizar
+      this.progresoService.update(progreso).subscribe({
+        next: (data: Progreso) => {
+          this.progresoService.actualizarLista();
+          console.log("Progreso actualizado:", data);
+
+          this.snackBar.open('✅ Progreso actualizado', 'Cerrar', {
+            duration: 2200,
+            verticalPosition: 'top',
+            horizontalPosition: 'center',
+            panelClass: ['snackbar-success']
+          });
+
+          this.router.navigate(['/progreso']);
+        },
+        error: (err) => {
+          console.error("Error update:", err);
+
+          this.snackBar.open('❌ Error al actualizar progreso', 'Cerrar', {
+            duration: 2500,
+            verticalPosition: 'top',
+            horizontalPosition: 'center',
+            panelClass: ['snackbar-error']
+          });
+        }
+      });
+    }
   }
 }

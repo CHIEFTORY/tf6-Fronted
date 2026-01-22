@@ -55,11 +55,9 @@ export class NavVarComponent {
 
   ngOnInit() {
     this.isDarkMode = localStorage.getItem('theme') === 'dark';
-
-    if (this.isDarkMode) {
-      document.body.classList.add('dark-mode');
-    }
+    document.body.classList.toggle('dark-mode', this.isDarkMode);
   }
+
 
   toggleDarkMode() {
     this.isDarkMode = !this.isDarkMode;

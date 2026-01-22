@@ -16,7 +16,7 @@ export class RegisterService {
 
 
   register(requestDto: RequestDto): Observable<any> {
-    console.log("Enviando datos de registro a /api/register:", requestDto);
+    //console.log("Enviando datos de registro a /api/register:", requestDto);
     // Add { responseType: 'text' as 'json' } to tell Angular to expect plain text
     // We use 'text' as 'json' because TypeScript might complain if you just use 'text'
     // but you still want to handle it like a success.

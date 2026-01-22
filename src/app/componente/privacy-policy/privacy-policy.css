@@ -4,19 +4,33 @@
   max-width: 900px;
   margin: 40px auto;
   padding: 30px;
-  background-color: #ffffff;
+
+  /* ✅ usar variables */
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+
   border-radius: 10px;
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
   line-height: 1.7;
-  color: #333;
 }
 
-h1 {
+/* ✅ DARK MODE container */
+:host-context(body.dark-mode) .privacy-policy-container {
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.04);
+}
+
+/* ===========================
+   TITULOS
+=========================== */
+
+.privacy-policy-container h1 {
   font-size: 2.2em;
-  color: #004d40;
   text-align: center;
   margin-bottom: 25px;
-  border-bottom: 2px solid #b2dfdb;
+
+  /* ✅ usar variables */
+  color: var(--text-primary);
+  border-bottom: 2px solid var(--border-color);
   padding-bottom: 15px;
 }
 
@@ -24,23 +38,38 @@ h1 {
   font-size: 1.1em;
   text-align: center;
   margin-bottom: 30px;
-  color: #555;
+
+  /* ✅ usar variables */
+  color: var(--text-secondary);
 }
+
+/* ===========================
+   SECCIONES
+=========================== */
 
 .policy-section {
   margin-bottom: 30px;
+
+  /* ✅ mejor look + theme */
+  background: var(--bg-section);
+  border: 1px solid var(--border-color);
+  padding: 18px;
+  border-radius: 12px;
 }
 
+/* títulos secciones */
 .policy-section h2 {
   font-size: 1.6em;
-  color: #00796b;
   margin-bottom: 15px;
-  border-left: 5px solid #80cbc4;
+
+  color: var(--text-primary);
+  border-left: 5px solid var(--accent);
   padding-left: 10px;
 }
 
 .policy-section p {
   margin-bottom: 10px;
+  color: var(--text-secondary);
 }
 
 .policy-section ul {
@@ -51,42 +80,56 @@ h1 {
 
 .policy-section ul li {
   margin-bottom: 5px;
+  color: var(--text-secondary);
 }
+
+/* ===========================
+   CONTACT CTA
+=========================== */
 
 .contact-cta {
   text-align: center;
   margin-top: 40px;
   padding: 20px;
-  background-color: #e0f2f1;
+
+  background-color: var(--bg-section);
   border-radius: 8px;
-  border: 1px solid #b2dfdb;
+  border: 1px solid var(--border-color);
 }
 
 .contact-cta p {
   font-size: 1.1em;
   margin-bottom: 20px;
-  color: #004d40;
+
+  color: var(--text-primary);
 }
 
 .btn.contact-btn {
   display: inline-block;
-  background-color: #00796b;
-  color: #ffffff;
+
+  background-color: var(--btn-bg);
+  color: var(--btn-text);
+
   padding: 12px 25px;
-  border-radius: 5px;
+  border-radius: 10px;
   text-decoration: none;
   font-weight: bold;
-  transition: background-color 0.3s ease;
+  transition: all 0.3s ease;
 }
 
 .btn.contact-btn:hover {
-  background-color: #004d40;
+  background-color: var(--btn-hover);
+  transform: translateY(-2px);
 }
+
+/* ===========================
+   LAST UPDATED
+=========================== */
 
 .last-updated {
   text-align: right;
   font-size: 0.9em;
-  color: #777;
+  color: var(--text-muted);
   margin-top: 30px;
 }
 
@@ -97,7 +140,7 @@ h1 {
     padding: 20px;
   }
 
-  h1 {
+  .privacy-policy-container h1 {
     font-size: 1.8em;
   }
 

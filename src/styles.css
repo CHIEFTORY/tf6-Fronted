@@ -4,6 +4,11 @@
   padding: 0;
   box-sizing: border-box;
 }
+/* Fondo detrás del dialog (backdrop) */
+.cdk-overlay-backdrop.cdk-overlay-dark-backdrop {
+  background: rgba(0, 0, 0, 0.15) !important; /* menos negro */
+  backdrop-filter: blur(4px); /* efecto elegante */
+}
 
 html, body {
   width: 100%;
@@ -29,6 +34,7 @@ html, body {
   --btn-bg: #00bcd4;
   --btn-text: #ffffff;
   --btn-hover: #0097a7;
+
 }
 
 /* =========================
@@ -49,6 +55,8 @@ body.dark-mode {
   --btn-bg: #00838f;
   --btn-text: #ffffff;
   --btn-hover: #006064;
+
+
 }
 
 /* =========================
@@ -78,3 +86,134 @@ body {
 .btn:hover {
   background-color: var(--btn-hover);
 }
+/* ====== FORCE DARK MODE UI ====== */
+body.dark-mode {
+  background: #121212 !important;
+}
+
+/* page containers */
+body.dark-mode .form-page-container,
+body.dark-mode .login-container {
+  background: transparent !important;
+}
+
+/* Angular Material MDC cards */
+body.dark-mode .mat-mdc-card,
+body.dark-mode mat-card {
+  background: var(--bg-card) !important;
+  color: var(--text-primary) !important;
+}
+
+/* Inputs (MDC) */
+body.dark-mode .mat-mdc-text-field-wrapper,
+body.dark-mode .mdc-text-field--filled,
+body.dark-mode .mdc-text-field--outlined {
+  background: var(--bg-section) !important;
+}
+
+/* Input text */
+body.dark-mode input,
+body.dark-mode textarea {
+  color: var(--text-primary) !important;
+}
+
+/* Labels */
+body.dark-mode .mdc-floating-label,
+body.dark-mode .mat-mdc-floating-label {
+  color: var(--text-muted) !important;
+}
+
+/* Select */
+body.dark-mode .mat-mdc-select-value,
+body.dark-mode .mat-mdc-select-min-line {
+  color: var(--text-primary) !important;
+}
+
+/* Outline border */
+body.dark-mode .mdc-notched-outline__leading,
+body.dark-mode .mdc-notched-outline__notch,
+body.dark-mode .mdc-notched-outline__trailing {
+  border-color: var(--border-color) !important;
+}
+
+
+/* =========================
+   ✅ DARK MODE - ANGULAR MATERIAL TABLE + PAGINATOR
+========================= */
+
+/* Tabla (contenedor) */
+body.dark-mode .mat-mdc-table,
+body.dark-mode table.mat-mdc-table {
+  background: var(--bg-card) !important;
+  color: var(--text-primary) !important;
+}
+
+/* Header de tabla */
+body.dark-mode .mat-mdc-header-row,
+body.dark-mode .mat-mdc-header-cell {
+  background: #161616 !important;
+  color: var(--text-primary) !important;
+  border-bottom: 1px solid var(--border-color) !important;
+  font-weight: 700;
+}
+
+/* Filas */
+body.dark-mode .mat-mdc-row,
+body.dark-mode .mat-mdc-cell {
+  background: var(--bg-card) !important;
+  color: var(--text-secondary) !important;
+  border-bottom: 1px solid var(--border-color) !important;
+}
+
+/* Hover */
+body.dark-mode .mat-mdc-row:hover .mat-mdc-cell {
+  background: rgba(255, 255, 255, 0.04) !important;
+}
+
+/* Paginator */
+body.dark-mode .mat-mdc-paginator {
+  background: var(--bg-card) !important;
+  color: var(--text-primary) !important;
+  border-top: 1px solid var(--border-color) !important;
+}
+
+body.dark-mode .mat-mdc-paginator .mat-mdc-select-value,
+body.dark-mode .mat-mdc-paginator .mat-mdc-select-min-line {
+  color: var(--text-primary) !important;
+}
+
+/* Flechas paginator */
+body.dark-mode .mat-mdc-paginator button,
+body.dark-mode .mat-mdc-icon-button {
+  color: var(--text-primary) !important;
+}
+
+/* ✅ BOTÓN REGRESAR - DARK MODE */
+body.dark-mode .btn-regresar {
+  background: #111827 !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  border-radius: 14px !important;
+  font-weight: 700 !important;
+}
+
+body.dark-mode .btn-regresar:hover {
+  background: #0b1220 !important;
+}
+/* ✅ Forzar fondo del tema en toda la app */
+app-root,
+main,
+.mat-drawer-container,
+.mat-sidenav-container,
+.router-outlet-container,
+.content,
+.page-container {
+  background: var(--bg-body) !important;
+}
+/* ✅ Garantiza que el body mande el fondo */
+html, body {
+  background: var(--bg-body) !important;
+}
+
+
+

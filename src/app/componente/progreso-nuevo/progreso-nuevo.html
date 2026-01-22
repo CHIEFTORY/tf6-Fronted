@@ -1,7 +1,7 @@
-<body class="dark-mode">
 <div class="form-page-container">
   <mat-card class="example-card">
     <mat-card-title>Matricula de Curso</mat-card-title>
+
     <mat-card-content>
       <form [formGroup]="progresoForm" class="form-container">
 
@@ -36,11 +36,18 @@
           </mat-select>
         </mat-form-field>
 
-        <button mat-raised-button color="primary" type="submit" (click)="onSubmit()">
+        <button
+          mat-raised-button
+          color="primary"
+          type="button"
+          [appConfirmClick]="edition ? '¿Seguro que deseas actualizar el progreso?' : '¿Seguro que deseas matricular el curso?'"
+          (confirmed)="onSubmit()">
           {{ edition ? 'Actualizar Progreso' : 'Matricular Curso' }}
         </button>
+
       </form>
     </mat-card-content>
   </mat-card>
 </div>
+
 

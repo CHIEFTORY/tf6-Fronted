@@ -7,6 +7,7 @@ import {Router, RouterLink} from '@angular/router';
 import {LoginService} from '../../services/login-service';
 import {RequestDto} from '../../model/request-dto';
 import {ResponseDto} from '../../model/response-dto';
+import {MatSnackBar} from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-login-component',
@@ -32,6 +33,7 @@ export class LoginComponent {
   fb: FormBuilder = inject(FormBuilder);
   loginService: LoginService = inject(LoginService);
 
+  snackBar: MatSnackBar = inject(MatSnackBar);
   constructor() {
     this.loginForm = this.fb.group({
       username: [null, [Validators.required]],
@@ -41,10 +43,12 @@ export class LoginComponent {
   ngOnInit() {
     if(localStorage.getItem('token')!=null){
       localStorage.clear();//borra todos los items de localStorage
-      console.log("token y itmes eliminados...");
+      //console.log("token y itmes eliminados...");
     }
     this.loadForm();
   }
+
+
 
   loadForm() {
     console.log("Loading...");
@@ -58,8 +62,8 @@ export class LoginComponent {
       let responseDto = new ResponseDto();
       this.loginService.login(requestDto).subscribe({
         next: (data :ResponseDto) => {
-          console.log("Login Roles:", data.roles);
-          console.log("Login rol:", data.roles[0]);
+          //console.log("Login Roles:", data.roles);
+          //console.log("Login rol:", data.roles[0]);
           localStorage.setItem('token', data.jwt); //
           localStorage.setItem('rol', data.roles[0]); //
 
@@ -76,18 +80,46 @@ export class LoginComponent {
           }
           // Si tu backend te devuelve el ID del usuario, sería mejor usarlo:
           // localStorage.setItem('userId', data.userId); // Descomenta si tu backend retorna userId
-          console.log('Rol guardado en localStorage:', localStorage.getItem('rol')); // <--- AÑADE ESTA LÍNEA
-          alert("Login ok!"); //
+          //console.log('Rol guardado en localStorage:', localStorage.getItem('rol')); // <--- AÑADE ESTA LÍNEA
+
+          this.snackBar.open('✅ Login correcto', 'Cerrar', {
+            duration: 2200,
+            verticalPosition: 'top',
+            horizontalPosition: 'center',
+            panelClass: ['snackbar-success']
+          });
+
           this.router.navigate(['/home']); //
         },
         error: (error) => {
           console.log(error); //
+          // ✅ mensaje bonito de error
+          if (error.status === 403) {
+            this.snackBar.open('🚫 No tienes permisos', 'Cerrar', {
+              duration: 2500,
+              verticalPosition: 'top',
+              horizontalPosition: 'center',
+              panelClass: ['snackbar-error']
+            });
+            return;
+          }
+
+          this.snackBar.open('❌ Usuario o contraseña incorrectos', 'Cerrar', {
+            duration: 2500,
+            verticalPosition: 'top',
+            horizontalPosition: 'right'
+          });
           this.router.navigate(['/login']); //
         }
       })
     }
     else{
-      alert("Formulario incorrecto!"); //
+      // ✅ reemplaza alert("Formulario incorrecto!")
+      this.snackBar.open('⚠️ Formulario incorrecto. Completa usuario y password.', 'Cerrar', {
+        duration: 2500,
+        verticalPosition: 'top',
+        horizontalPosition: 'right'
+      });
       console.log("Form invalido!"); //
     }
   }
