@@ -1,0 +1,26 @@
+<div class="faq-container">
+  <h1>Preguntas Frecuentes (FAQ)</h1>
+  <p class="intro-text">
+    Aquí encontrarás respuestas a las preguntas más comunes sobre CONECTADOS+ y nuestros servicios.
+    Si no encuentras lo que buscas, no dudes en contactarnos.
+  </p>
+
+  <div class="faq-list">
+    <div *ngFor="let faq of faqs as any" class="faq-item">
+      <div class="faq-question" (click)="toggleAnswer(faq)">
+        <h3>{{ faq.question }}</h3>
+        <span class="toggle-icon" [class.show]="faq.showAnswer">{{ faq.showAnswer ? '−' : '+' }}</span>
+      </div>
+      <div class="faq-answer" [class.show]="faq.showAnswer">
+        <p>{{ faq.answer }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-cta">
+    <p>¿Aún tienes dudas? ¡Contáctanos directamente!</p>
+    <a href="mailto:info@conectadosplus.com" class="btn contact-btn">Enviar Email</a>
+  </div>
+</div>
+
+

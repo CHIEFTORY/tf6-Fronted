@@ -1,0 +1,477 @@
+/* src/app/home/home.css */
+
+/* Estilos existentes */
+.home-container {
+  max-width: 1200px;
+  margin: 0 auto;
+
+  padding-top: 80px; /* antes era solo 20px */
+}
+
+.hero-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 80px 0;
+  background-color: #e0f2f1; /* Un verde menta suave */
+  border-radius: 15px;
+  margin-bottom: 50px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+.hero-content {
+  flex: 1;
+  padding-right: 40px;
+  text-align: left;
+}
+
+.hero-content h1 {
+  font-size: 3.5em;
+  color: #004d40; /* Verde oscuro para el título principal */
+  margin-bottom: 20px;
+  line-height: 1.1;
+}
+
+.subtitle {
+  font-size: 1.8em;
+  color: #00796b; /* Verde más claro para el subtítulo */
+  margin-bottom: 15px;
+  font-weight: 400;
+}
+
+.description {
+  font-size: 1.1em;
+  color: #555;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+.hero-buttons {
+  display: flex;
+  gap: 20px;
+}
+.hero-buttons .btn {
+  padding: 15px 30px;
+  font-size: 1.1em;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  margin-right: 20px;
+}
+
+.primary-btn {
+  background-color: #00796b; /* Verde fuerte */
+  color: #fff;
+  border: 2px solid #00796b;
+}
+
+.primary-btn:hover {
+  background-color: #004d40;
+  border-color: #004d40;
+  transform: translateY(-3px);
+}
+
+.secondary-btn {
+  background-color: transparent;
+  color: #00796b;
+  border: 2px solid #00796b;
+}
+
+.secondary-btn:hover {
+  background-color: #00796b;
+  color: #fff;
+  transform: translateY(-3px);
+}
+
+.hero-image {
+  flex: 0.8;
+  text-align: center;
+}
+
+.hero-image img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.animated-image {
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.features-section {
+  padding: 60px 0;
+  text-align: center;
+  background-color: #f9f9f9;
+  border-radius: 15px;
+  margin-bottom: 50px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+.features-section h2 {
+  font-size: 2.2em;
+  color: #004d40;
+  margin-bottom: 40px;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+  padding: 0 20px;
+}
+
+.feature-item {
+  background-color: #fff;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+}
+
+.feature-item i {
+  font-size: 3em;
+  color: #26a69a; /* Verde brillante */
+  margin-bottom: 15px;
+}
+
+.feature-item h3 {
+  font-size: 1.5em;
+  color: #00796b;
+  margin-bottom: 10px;
+}
+
+.feature-item p {
+  color: #666;
+  font-size: 0.95em;
+  line-height: 1.5;
+}
+
+.cta-section {
+  text-align: center;
+  padding: 80px 20px;
+  background: linear-gradient(to right, #004d40, #00796b); /* Degradado de verdes */
+  color: #fff;
+  border-radius: 15px;
+  margin-bottom: 50px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.cta-section h2 {
+  font-size: 2.5em;
+  margin-bottom: 30px;
+}
+
+.btn.cta-btn {
+  background-color: #fff;
+  color: #00796b;
+  padding: 18px 40px;
+  font-size: 1.4em;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.btn.cta-btn:hover {
+  background-color: #f0f0f0;
+  color: #004d40;
+  transform: scale(1.05);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+}
+
+
+
+
+/* src/app/home/home.css */
+
+/* ... (Mantén todos los estilos existentes para hero, features, cta sections, etc.) ... */
+
+/* --- NUEVOS ESTILOS para Noticias y Eventos (FORMATO DE IMAGEN DE REFERENCIA) --- */
+
+.news-events-section {
+  padding: 60px 0;
+  text-align: center;
+  background-color: #f8fcfb;
+  border-radius: 15px;
+  margin-bottom: 50px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.news-events-section h2 {
+  font-size: 2.5em;
+  color: #004d40;
+  margin-bottom: 50px;
+}
+
+.news-events-grid-apple {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(450px, 1fr)); /* Dos columnas grandes por defecto */
+  gap: 20px;
+  padding: 0 20px;
+  align-items: stretch;
+}
+
+.news-event-card-apple {
+  background-color: #000; /* Fondo por si la imagen no carga */
+  color: #fff;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  min-height: 500px; /* Altura mínima para que se vea grande */
+  position: relative; /* Importante para posicionar el contenido y la imagen de fondo */
+  display: flex; /* Para asegurar que el contenido dentro se estire */
+}
+
+.news-event-card-apple:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+}
+
+.card-content-apple {
+  width: 100%;
+  height: 100%;
+  background-size: cover; /* La imagen de fondo cubrirá todo el espacio */
+  background-position: center; /* Centra la imagen de fondo */
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: flex-end; /* Alinea el contenido (text-overlay) a la parte inferior */
+  justify-content: center; /* Centra horizontalmente el text-overlay */
+  padding: 0; /* Reinicia el padding aquí, el text-overlay tendrá el suyo */
+  transition: background-size 0.5s ease; /* Transición para el zoom de la imagen */
+}
+
+.news-event-card-apple:hover .card-content-apple {
+  background-size: 105%; /* Ligerísimo zoom a la imagen de fondo al hover */
+}
+
+.text-overlay {
+  background-color: rgba(0, 0, 0, 0.6); /* Fondo oscuro translúcido para el texto */
+  width: 100%;
+  padding: 40px; /* Padding interno para el texto */
+  box-sizing: border-box; /* Incluye padding en el width */
+  text-align: center;
+  position: relative; /* Para que esté por encima de la imagen */
+  z-index: 2; /* Asegura que esté por encima de la imagen */
+}
+
+.card-pretitle-apple {
+  font-size: 1.1em;
+  font-weight: 600;
+  color: #a6f6ea; /* Un verde claro para el pre-título */
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.card-content-apple h3 { /* Aplicado al h3 dentro de text-overlay */
+  font-size: 2.8em;
+  font-weight: bold;
+  color: #fff;
+  margin-bottom: 15px;
+  line-height: 1.1;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.card-description-apple { /* Aplicado al p dentro de text-overlay */
+  color: #e0e0e0;
+  font-size: 1.2em;
+  line-height: 1.5;
+  margin-bottom: 30px;
+  max-width: 80%; /* Ancho máximo para el texto */
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.btn.card-btn-apple { /* Aplicado al botón dentro de text-overlay */
+  display: inline-block;
+  background-color: #fff;
+  color: #00796b;
+  padding: 15px 35px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.1em;
+  transition: background-color 0.3s ease, transform 0.2s ease, color 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  margin-top: 20px;
+}
+
+.btn.card-btn-apple:hover {
+  background-color: #e0f2f1;
+  color: #004d40;
+  transform: translateY(-3px) scale(1.02);
+}
+
+/* --- Media Queries para responsividad (Ajustadas) --- */
+@media (max-width: 768px) {
+  .home-container {
+    padding-top: 40px;
+  }
+
+  .hero-section {
+    flex-direction: column;
+    text-align: center;
+    padding: 40px 20px;
+  }
+  .hero-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: stretch; /* que se estiren al ancho del contenedor */
+    width: 100%;
+  }
+
+  .hero-content {
+    padding: 0;
+  }
+
+  .hero-content h1 {
+    font-size: 2em;
+  }
+
+  .subtitle {
+    font-size: 1.3em;
+  }
+
+  .description {
+    font-size: 1em;
+    margin-bottom: 20px;
+  }
+
+  .hero-buttons .btn {
+    font-size: 1em;
+    padding: 12px 20px;
+    margin: 10px 0;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .hero-image {
+    margin-top: 20px;
+  }
+
+  .features-section h2 {
+    font-size: 1.6em;
+    margin-bottom: 30px;
+  }
+
+  .features-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 0 10px;
+  }
+
+  .feature-item {
+    padding: 20px;
+  }
+
+  .feature-item h3 {
+    font-size: 1.3em;
+  }
+
+  .cta-section {
+    padding: 40px 20px;
+  }
+
+  .cta-section h2 {
+    font-size: 2em;
+  }
+
+  .btn.cta-btn {
+    font-size: 1.1em;
+    padding: 14px 30px;
+    width: 100%;
+  }
+
+  .news-events-section h2 {
+    font-size: 1.8em;
+    margin-bottom: 30px;
+  }
+
+  .news-events-grid-apple {
+    grid-template-columns: 1fr;
+    padding: 0 10px;
+  }
+
+  .news-event-card-apple {
+    min-height: 400px;
+  }
+
+  .card-content-apple h3 {
+    font-size: 1.8em;
+  }
+
+  .card-description-apple {
+    font-size: 1em;
+    max-width: 100%;
+  }
+
+  .btn.card-btn-apple {
+    font-size: 1em;
+    padding: 12px 25px;
+    width: 100%;
+  }
+}
+
+:host-context(body.dark-mode) .hero-section,
+:host-context(body.dark-mode) .features-section,
+:host-context(body.dark-mode) .cta-section,
+:host-context(body.dark-mode) .news-events-section {
+  background-color: #1e1e1e;
+  color: #fff;
+}
+
+:host-context(body.dark-mode) .hero-content h1,
+:host-context(body.dark-mode) .subtitle,
+:host-context(body.dark-mode) .description,
+:host-context(body.dark-mode) .features-section h2,
+:host-context(body.dark-mode) .feature-item h3,
+:host-context(body.dark-mode) .feature-item p,
+:host-context(body.dark-mode) .cta-section h2 {
+  color: #fff;
+}
+
+:host-context(body.dark-mode) .feature-item {
+  background-color: #2b2b2b;
+  box-shadow: 0 2px 10px rgba(255, 255, 255, 0.05);
+}
+
+:host-context(body.dark-mode) .cta-section {
+  background: linear-gradient(to right, #0f2f2c, #14433f);
+}
+
+:host-context(body.dark-mode) .btn.cta-btn {
+  background-color: #fff;
+  color: #004d40;
+}
+
+:host-context(body.dark-mode) .btn.cta-btn:hover {
+  background-color: #f5f5f5;
+  color: #00332c;
+}
+
+:host-context(body.dark-mode) .card-content-apple h3,
+:host-context(body.dark-mode) .card-description-apple {
+  color: #fff;
+}
+
+:host-context(body.dark-mode) .news-event-card-apple {
+  background-color: #121212;
+}
+
+

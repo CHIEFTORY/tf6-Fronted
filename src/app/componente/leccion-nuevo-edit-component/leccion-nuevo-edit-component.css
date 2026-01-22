@@ -1,0 +1,131 @@
+/* Icono decorativo superior */
+.form-page-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: calc(100vh - 64px);
+  background: linear-gradient(135deg, #e0f2f7 0%, #c8e6c9 100%);
+  padding: 80px 20px 40px; /* <-- AUMENTADO el padding-top a 80px */
+  max-width: 900px; /* Añadido para controlar el ancho máximo de la página del formulario */
+  margin: 0 auto; /* Centra el contenedor principal */
+}
+
+.form-avatar {
+  background-color: #3f51b5;
+  width: 70px;
+  height: 70px;
+  margin: 0 auto 15px auto;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-size: 36px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Título moderno */
+.form-title {
+  font-size: 1.8em;
+  font-weight: bold;
+  margin-bottom: 20px;
+  color: #3f51b5;
+  text-align: center;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+/* Tarjeta principal modernizada */
+.modern-card {
+  width: 100%; /* La tarjeta ocupará el 100% del ancho disponible en su contenedor */
+  /* max-width: 500px; <-- ELIMINADO PARA MANTENER EL TAMAÑO ORIGINAL */
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  background-color: #ffffff; /* Fondo de la tarjeta */
+}
+.modern-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* Campos en estilo outline */
+mat-form-field {
+  width: 100%;
+  margin-bottom: 15px; /* Espacio entre los campos de formulario */
+}
+mat-form-field.mat-form-field-appearance-outline .mat-form-field-outline {
+  color: rgba(63, 81, 181, 0.5);
+}
+
+/* --- ESTILOS PARA EL GRUPO DE BOTONES --- */
+.form-actions-group {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 25px;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+/* Estilo general para los botones dentro del grupo */
+.form-actions-group button {
+  flex-grow: 1;
+  height: 50px;
+  font-size: 1.1em;
+  font-weight: 600;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Estilo específico para el botón de "Registrar/Actualizar" */
+.form-actions-group button[type="submit"] {
+  background-color: #4CAF50;
+  color: white;
+}
+
+.form-actions-group button[type="submit"]:hover {
+  background-color: #43a047;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Estilo específico para el botón "Volver a Mantenimiento" */
+.form-actions-group button[mat-raised-button][color="accent"] {
+  background-color: #ffc107;
+  color: #333;
+}
+
+.form-actions-group button[mat-raised-button][color="accent"]:hover {
+  background-color: #ffa000;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Estilo para los íconos dentro de los botones */
+.form-actions-group button .mat-icon {
+  margin-right: 8px;
+  font-size: 20px;
+}
+
+/* Media queries para pantallas pequeñas */
+@media (max-width: 600px) {
+  .modern-card {
+    padding: 20px;
+  }
+  .form-title {
+    font-size: 1.5em;
+  }
+  .form-actions-group {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .form-actions-group button {
+    width: 100%;
+    min-width: unset;
+  }
+}

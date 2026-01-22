@@ -1,0 +1,125 @@
+/* nav-var-component.css */
+
+.header-conectados-plus {
+  background-color: #00695c;
+  color: #ffffff;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  height: var(--header-height, 64px);
+}
+
+.header-conectados-plus .mat-toolbar-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+.header-conectados-plus .logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.header-conectados-plus .nav-buttons {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.header-conectados-plus .nav-buttons button[mat-raised-button] {
+  background-color: #00897b;
+  color: white;
+  transition: background-color 0.2s ease;
+}
+
+.header-conectados-plus .nav-buttons button[mat-raised-button]:hover,
+.header-conectados-plus .nav-buttons button[mat-raised-button]:focus {
+  background-color: #00796b;
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+/* Botón de perfil (icon button) con fondo azul */
+.header-conectados-plus .nav-buttons button[mat-icon-button] {
+  background-color: #1976d2; /* Azul sólido */
+  color: #ffffff;
+  transition: all 0.3s ease;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.header-conectados-plus .nav-buttons button[mat-icon-button]:hover {
+  background-color: #1565c0; /* Azul más oscuro al hacer hover */
+}
+
+/* Ícono de perfil dentro del botón */
+.header-conectados-plus .nav-buttons button[mat-icon-button] mat-icon {
+  font-size: 28px;
+  width: 28px;
+  height: 28px;
+  line-height: 28px;
+}
+
+/* Botón Log-out en color rojo (warn) */
+.header-conectados-plus .nav-buttons button[color="warn"] {
+  background-color: #f44336;
+  color: #ffffff;
+}
+
+.header-conectados-plus .nav-buttons button[color="warn"]:hover,
+.header-conectados-plus .nav-buttons button[color="warn"]:focus {
+  background-color: #d32f2f;
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+/* Estilo para el ícono hamburguesa (oculto en desktop) */
+.header-conectados-plus .menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+/* Estilo para el menú colapsado en móviles */
+@media (max-width: 768px) {
+  .header-conectados-plus .nav-buttons {
+    position: absolute;
+    top: var(--header-height, 64px);
+    left: 0;
+    width: 100%;
+    background-color: #004d40;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    padding: 0.5rem 1rem;
+    display: none;
+  }
+
+  .header-conectados-plus .nav-buttons.show {
+    display: flex;
+  }
+
+  .header-conectados-plus .nav-buttons button {
+    width: 100%;
+    justify-content: flex-start;
+    margin: 0.25rem 0;
+  }
+
+  .header-conectados-plus .menu-toggle {
+    display: block;
+  }
+}

@@ -1,0 +1,41 @@
+<div class="lecciones-container">
+  <mat-card class="lecciones-header">
+    <mat-card-title>Lecciones del Curso</mat-card-title>
+    <mat-card-subtitle>ID del Curso: {{ cursoId }}</mat-card-subtitle>
+    <button mat-flat-button color="primary" [routerLink]="['/MisCursos']">
+      <mat-icon>arrow_back</mat-icon> Volver a Mis Cursos
+    </button>
+  </mat-card>
+
+  <div *ngIf="!lecciones || lecciones.length === 0" class="no-lecciones-message">
+    <mat-icon>info</mat-icon>
+    <p *ngIf="cursoId">No hay lecciones disponibles para este curso, o el usuario no está matriculado.</p>
+    <p *ngIf="!cursoId">Selecciona un curso para ver sus lecciones.</p>
+  </div>
+
+  <div class="lecciones-grid">
+    <mat-card *ngFor="let leccion of lecciones" class="leccion-card">
+      <mat-card-header>
+        <mat-card-title>{{ leccion.titulo }}</mat-card-title>
+        <mat-card-subtitle>Curso: {{ leccion.curso?.nombreCurso || 'N/A' }}</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <p>{{ leccion.contenido }}</p>
+        <div *ngIf="leccion.videoUrl">
+          <mat-icon>videocam</mat-icon> Video Disponible
+
+          <div class="video-container">
+            <iframe
+              width="100%"
+              height="315"
+              [src]="getSafeVideoUrl(leccion.videoUrl)"
+              frameborder="0"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+      </mat-card-content>
+
+    </mat-card>
+  </div>
+</div>

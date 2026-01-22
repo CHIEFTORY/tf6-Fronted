@@ -1,0 +1,107 @@
+/* src/app/privacy-policy/privacy-policy.css */
+
+.privacy-policy-container {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 30px;
+  background-color: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  line-height: 1.7;
+  color: #333;
+}
+
+h1 {
+  font-size: 2.2em;
+  color: #004d40;
+  text-align: center;
+  margin-bottom: 25px;
+  border-bottom: 2px solid #b2dfdb;
+  padding-bottom: 15px;
+}
+
+.intro-text {
+  font-size: 1.1em;
+  text-align: center;
+  margin-bottom: 30px;
+  color: #555;
+}
+
+.policy-section {
+  margin-bottom: 30px;
+}
+
+.policy-section h2 {
+  font-size: 1.6em;
+  color: #00796b;
+  margin-bottom: 15px;
+  border-left: 5px solid #80cbc4;
+  padding-left: 10px;
+}
+
+.policy-section p {
+  margin-bottom: 10px;
+}
+
+.policy-section ul {
+  list-style: disc;
+  margin-left: 25px;
+  margin-bottom: 15px;
+}
+
+.policy-section ul li {
+  margin-bottom: 5px;
+}
+
+.contact-cta {
+  text-align: center;
+  margin-top: 40px;
+  padding: 20px;
+  background-color: #e0f2f1;
+  border-radius: 8px;
+  border: 1px solid #b2dfdb;
+}
+
+.contact-cta p {
+  font-size: 1.1em;
+  margin-bottom: 20px;
+  color: #004d40;
+}
+
+.btn.contact-btn {
+  display: inline-block;
+  background-color: #00796b;
+  color: #ffffff;
+  padding: 12px 25px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+.btn.contact-btn:hover {
+  background-color: #004d40;
+}
+
+.last-updated {
+  text-align: right;
+  font-size: 0.9em;
+  color: #777;
+  margin-top: 30px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .privacy-policy-container {
+    margin: 20px auto;
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 1.8em;
+  }
+
+  .policy-section h2 {
+    font-size: 1.4em;
+  }
+}

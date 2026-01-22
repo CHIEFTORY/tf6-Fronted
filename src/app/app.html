@@ -1,0 +1,54 @@
+<div class="main-container">
+  <app-nav-var-component>  </app-nav-var-component>
+
+
+  <main>
+    <router-outlet></router-outlet>
+  </main>
+  @if (esUser()){
+  <footer class="main-footer">
+    <div class="footer-content">
+      <div class="footer-section about">
+        <h3>Sobre CONECTADOS+</h3>
+        <p>
+          ¡Tu futuro digital empieza aquí! En **CONECTADOS+**, nos apasiona empoderar mentes. Ofrecemos una plataforma educativa de vanguardia con cursos diseñados por expertos, pensados para que adquieras las habilidades más demandadas y te conectes con el éxito en la era digital.
+        </p>
+        <div class="contact-info">
+          <p><i class="icon-email">📧</i> infoconectadosplus.com</p>
+          <p><i class="icon-phone">📞</i> +51 914 906 952</p>
+        </div>
+      </div>
+
+      <div class="footer-section links">
+        <h3>Enlaces Rápidos</h3>
+        <ul>
+          <li><a [routerLink]="'/home'">Inicio</a></li>
+          <li><a [routerLink]="'/cursosdemo'">Nuestros Cursos</a></li>
+          <li><a [routerLink]="'/nosotros'">Acerca de Nosotros</a></li>
+
+          <li><a [routerLink]="'/preguntas-frecuentes'">Preguntas Frecuentes</a></li>
+          <li><a [routerLink]="'/politica-privacidad'">Política de Privacidad</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section social">
+        <h3>Síguenos en Redes</h3>
+        <div class="social-links">
+          <a href="https://facebook.com/conectadosplus" target="_blank" aria-label="Facebook"><i class="icon-facebook">👍</i></a>
+          <a href="https://twitter.com/conectadosplus" target="_blank" aria-label="Twitter"><i class="icon-twitter">🐦</i></a>
+          <a href="https://instagram.com/conectadosplus" target="_blank" aria-label="Instagram"><i class="icon-instagram">📸</i></a>
+          <a href="https://linkedin.com/company/conectadosplus" target="_blank" aria-label="LinkedIn"><i class="icon-linkedin">💼</i></a>
+          <a href="https://youtube.com/conectadosplus" target="_blank" aria-label="YouTube"><i class="icon-youtube">▶️</i></a>
+        </div>
+        <p class="newsletter-text">¡No te pierdas ninguna novedad!</p>
+        <button class="newsletter-btn">Suscríbete al Newsletter</button>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© {{ getCurrentYear() }} CONECTADOS+. Todos los derechos reservados.</p>
+      <p>Hecho con 💚 por el equipo de CONECTADOS+ desde Lima, Perú.</p>
+    </div>
+  </footer>
+  }
+</div>

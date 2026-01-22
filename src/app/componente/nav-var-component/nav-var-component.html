@@ -1,0 +1,40 @@
+@if (esUser()) {
+  <mat-toolbar color="primary" class="header-conectados-plus">
+    <mat-toolbar-row>
+      <div class="logo">CONECTADOS+</div>
+
+      <!-- Menú hamburguesa (solo se ve en móvil) -->
+      <button class="menu-toggle" (click)="toggleMenu()">
+        <mat-icon>menu</mat-icon>
+      </button>
+
+      <!-- Botones de navegación -->
+      <div class="nav-buttons" [class.show]="isMenuOpen">
+        <button mat-raised-button [routerLink]="'/home'" (click)="cerrarMenu()">Home</button>
+        <button mat-raised-button [routerLink]="'/nosotros'" (click)="cerrarMenu()">Nosotros</button>
+        <button mat-raised-button [routerLink]="'/MisCursos'" (click)="cerrarMenu()">Mis Cursos</button>
+        <button mat-raised-button [routerLink]="'/matricula'" (click)="cerrarMenu()">Matricula</button>
+        <button mat-raised-button [routerLink]="'/ranking'" (click)="cerrarMenu()">Ranking</button>
+
+        <button mat-icon-button [routerLink]="'/userPerfil'" matTooltip="Perfil" (click)="cerrarMenu()">
+          <mat-icon>account_circle</mat-icon>
+        </button>
+
+        @if (esAdministrador()) {
+          <button mat-raised-button [routerLink]="'/mantenimiento'" (click)="cerrarMenu()">Mantenimiento</button>
+        }
+        <button mat-icon-button
+                (click)="toggleDarkMode()"
+                matTooltip="Cambiar modo">
+          <mat-icon>
+            {{ isDarkMode ? 'light_mode' : 'dark_mode' }}
+          </mat-icon>
+        </button>
+
+
+        <button mat-raised-button (click)="logout(); cerrarMenu()" color="warn">Log-out</button>
+      </div>
+    </mat-toolbar-row>
+  </mat-toolbar>
+}
+

@@ -1,0 +1,56 @@
+<div class="form-page-container">
+  <mat-card class="example-card modern-card">
+    <div class="form-avatar">
+      <mat-icon>library_books</mat-icon>
+    </div>
+    <mat-card-title class="form-title">Formulario de Lección</mat-card-title>
+    <mat-card-content>
+      <form [formGroup]="asesorForm" class="form-container" (ngSubmit)="onSubmit()">
+        <mat-form-field appearance="outline">
+          <mat-label>Nombre Completo</mat-label>
+          <input matInput formControlName="nombreCompleto" placeholder="Ingrese el nombre completo del Asesor" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Correo</mat-label>
+          <input matInput formControlName="correo" placeholder="Ingrese el correo del Asesor" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Telefono</mat-label>
+          <input matInput formControlName="telefono" placeholder="Ingrese el numero de telefono del Asesor" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>DNI</mat-label>
+          <input matInput formControlName="dni" placeholder="Ingrese el dni del Asesor" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Curso</mat-label>
+          <mat-select formControlName="curso" [(value)]="idCursoSeleccionado" required>
+            @for (a of lista; track a.id) {
+              <mat-option [value]="a.id">
+                {{ a.nombreCurso }}
+              </mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <div class="form-actions-group">
+          <button type="submit" mat-flat-button color="primary">
+            {{asesorForm.controls['id'].value ? 'Actualizar Asesor' : 'Registrar Asesor'}}
+          </button>
+
+          <button mat-raised-button color="accent" [routerLink]="['/mantenimiento']">
+            <mat-icon>arrow_back</mat-icon> Volver a Mantenimiento
+          </button>
+        </div>
+
+
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>
+
+

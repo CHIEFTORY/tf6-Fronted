@@ -1,0 +1,55 @@
+<div class="profile-container">
+  <mat-card class="profile-card">
+    <mat-card-title>Editar Perfil de Usuario</mat-card-title>
+    <mat-card-content>
+      <div class="profile-picture-section">
+        <img [src]="profileImagePreview || '../../../assets/avatar.png'" alt="Foto de perfil" class="profile-avatar">
+        <input type="file" #fileInput (change)="onFileSelected($event)" accept="image/*" style="display: none;">
+        <div class="image-actions">
+          <button mat-flat-button color="accent" (click)="fileInput.click()">
+            <mat-icon>add_photo_alternate</mat-icon> {{ profileImagePreview ? 'Cambiar Foto' : 'Subir Foto' }}
+          </button>
+          <button mat-flat-button color="warn" (click)="removeProfileImage()" *ngIf="profileImagePreview">
+            <mat-icon>delete</mat-icon> Quitar Foto
+          </button>
+        </div>
+      </div>
+
+      <form [formGroup]="userForm" (ngSubmit)="saveChanges()" class="profile-form">
+        <mat-form-field appearance="outline">
+          <mat-label>ID de Usuario</mat-label>
+          <input matInput formControlName="id" readonly />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Nombre de Usuario</mat-label>
+          <input matInput formControlName="username" />
+          <mat-error *ngIf="userForm.get('username')?.errors?.['required'] && userForm.get('username')?.touched">
+            El nombre de usuario es requerido.
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Contraseña</mat-label>
+          <input matInput type="password" formControlName="password" />
+          <mat-hint>Deja en blanco para no cambiar la contraseña.</mat-hint>
+        </mat-form-field>
+
+        <div class="roles-display">
+          <mat-label>Roles:</mat-label>
+          <mat-chip-listbox aria-label="User roles">
+            <mat-chip *ngFor="let role of userRoles">{{ role }}</mat-chip>
+          </mat-chip-listbox>
+        </div>
+
+        <div class="button-group">
+          <button mat-raised-button color="primary" type="submit" [disabled]="!userForm.valid">Guardar Cambios</button>
+          <button mat-stroked-button color="warn" type="button" (click)="onCancel()">Cancelar</button>
+          <button mat-flat-button color="warn" type="button" (click)="confirmDeleteAccount()">
+            <mat-icon>delete_forever</mat-icon> Eliminar Cuenta
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

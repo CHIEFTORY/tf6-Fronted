@@ -1,0 +1,46 @@
+<body class="dark-mode">
+<div class="form-page-container">
+  <mat-card class="example-card">
+    <mat-card-title>Matricula de Curso</mat-card-title>
+    <mat-card-content>
+      <form [formGroup]="progresoForm" class="form-container">
+
+        <mat-form-field appearance="fill">
+          <mat-label>Usuario Registrado</mat-label>
+          <input matInput formControlName="userUsername" readonly />
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+          <mat-label>Estado</mat-label>
+          <mat-select formControlName="estado" placeholder="Seleccione el estado">
+            <mat-option value="EN_PROGRESO">EN_PROGRESO</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+          <mat-label>Fecha De Inscripción</mat-label>
+          <input matInput [matDatepicker]="picker" formControlName="fechaInscripcion" placeholder="Fecha" />
+          <mat-hint>DD/MM/YYYY</mat-hint>
+          <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker></mat-datepicker>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+          <mat-label>Curso</mat-label>
+          <mat-select formControlName="curso" [(value)]="idCursoSelecionado" required>
+            @for (c of lista; track c.id) {
+              <mat-option [value]="c.id">
+                {{ c.nombreCurso }}
+              </mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <button mat-raised-button color="primary" type="submit" (click)="onSubmit()">
+          {{ edition ? 'Actualizar Progreso' : 'Matricular Curso' }}
+        </button>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>
+

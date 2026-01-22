@@ -1,0 +1,45 @@
+<div class="about-container">
+  <h1>Acerca de Nosotros</h1>
+
+  <section class="intro-section">
+    <p>
+      Nuestro startup, denominada "Conectados+", tiene como objetivo abordar la brecha digital en adultos mayores a través de una guía virtual didáctica e interactiva que les permita familiarizarse con el uso de aplicaciones móviles y herramientas digitales de uso común en la actualidad. Creemos firmemente en la importancia de brindar acceso y conocimiento tecnológico a este segmento de la población para mejorar su calidad de vida y facilitar su integración en la sociedad digital.
+
+    </p>
+
+  </section>
+
+  <section class="mission-vision-section">
+    <h2>Nuestra Misión y Visión</h2>
+    <div class="mv-grid">
+      <div class="mv-item">
+        <h3>Misión</h3>
+        <p>{{ mision }}</p>
+      </div>
+      <div class="mv-item">
+        <h3>Visión</h3>
+        <p>{{ vision }}</p>
+      </div>
+    </div>
+    <h3>Valores Fundamentales</h3>
+    <ul class="values-list">
+      <li *ngFor="let valor of valores">{{ valor }}</li>
+    </ul>
+  </section>
+
+  <section class="team-section">
+    <h2>Conoce a Nuestro Equipo</h2>
+    <div class="team-grid">
+      <div *ngFor="let miembro of equipo" class="team-member">
+        <img [src]="miembro.imagen" [alt]="miembro.nombre" class="member-photo">
+        <h3>{{ miembro.nombre }}</h3>
+        <p class="role">{{ miembro.rol }}</p>
+        <p>{{ miembro.descripcion }}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-prompt">
+    <p>¿Tienes alguna pregunta o te gustaría saber más? <a [routerLink]="'/preguntas-frecuentes'">¡Contáctanos!</a></p>
+  </section>
+</div>

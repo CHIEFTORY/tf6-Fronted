@@ -1,0 +1,59 @@
+<div class="home-container">
+  <section class="hero-section">
+    <div class="hero-content">
+      <h1>{{ title }}</h1>
+      <p class="subtitle">{{ subtitle }}</p>
+      <p class="description">{{ description }}</p>
+      <div class="hero-buttons">
+        <a [routerLink]="'/cursosdemo'" class="btn primary-btn">Explora Nuestros Cursos</a>
+        <a [routerLink]="'/matricula'" class="btn secondary-btn">Matriculate Gratis</a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="../../../assets/img.png" alt="Aprendizaje Online" class="animated-image">
+    </div>
+  </section>
+
+  <section class="features-section">
+    <h2>¿Por qué elegir CONECTADOS+?</h2>
+    <div class="features-grid">
+      <div class="feature-item">
+        <i class="icon-quality">🎓</i>
+        <h3>Contenido de Calidad</h3>
+        <p>Guías claras y didácticas, diseñadas específicamente para facilitar tu aprendizaje en el mundo digital. Aprende a tu propio ritmo con materiales fáciles de entender.</p>
+      </div>
+      <div class="feature-item">
+        <i class="icon-flexible">⏰</i>
+        <h3>Flexibilidad Total</h3>
+        <p>Accede a nuestra plataforma desde cualquier lugar y en cualquier momento. Tú decides cuándo y cómo quieres aprender, adaptándonos a tu horario.</p>
+      </div>
+      <div class="feature-item">
+        <i class="icon-support">🤝</i>
+        <h3>Soporte Personalizado</h3>
+        <p>Te acompañamos en cada paso. Contarás con apoyo y orientación para resolver tus dudas y avanzar con confianza en cada lección.</p>
+      </div>
+      <div class="feature-item">
+        <i class="icon-cert">🏆</i>
+        <h3>Integración Digital</h3>
+        <p>Conéctate y participa. Te ayudamos a integrar la tecnología en tu día a día para mejorar tu comunicación, trámites y calidad de vida.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="news-events-section">
+    <h2>Novedades de CONECTADOS+</h2>
+    <div class="news-events-grid-apple">
+      <div *ngFor="let item of newsEvents; let i = index" [ngClass]="{'news-event-card-apple': true, 'large-card': i === 0 || i === 1}">
+        <div class="card-content-apple" [ngStyle]="{'background-image': 'url(' + item.imageUrl + ')'}">
+          <div class="text-overlay"> <p class="card-pretitle-apple">{{ item.date }}</p> <h3>{{ item.title }}</h3>
+            <p class="card-description-apple">{{ item.description }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="cta-section">
+    <h2>¿Listo para Conectarte y Aprender?</h2>
+    <a [routerLink]="'/matricula'" class="btn cta-btn">¡Empieza Ahora!</a>
+  </section>
+</div>

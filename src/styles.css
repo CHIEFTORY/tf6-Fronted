@@ -1,0 +1,80 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+}
+
+/* =========================
+   🌞 VARIABLES MODO CLARO
+========================= */
+:root {
+  --bg-body: #e0f2f7;
+  --bg-card: #ffffff;
+  --bg-section: #f9f9f9;
+
+  --text-primary: #000000;
+  --text-secondary: #2c3e50;
+  --text-muted: #555555;
+
+  --border-color: #e0e0e0;
+  --accent: #00bcd4;
+
+  --btn-bg: #00bcd4;
+  --btn-text: #ffffff;
+  --btn-hover: #0097a7;
+}
+
+/* =========================
+   🌙 VARIABLES MODO OSCURO
+========================= */
+body.dark-mode {
+  --bg-body: #121212;
+  --bg-card: #1e1e1e;
+  --bg-section: #2a2a2a;
+
+  --text-primary: #ffffff;
+  --text-secondary: #e0e0e0;
+  --text-muted: #bbbbbb;
+
+  --border-color: #333333;
+  --accent: #00acc1;
+
+  --btn-bg: #00838f;
+  --btn-text: #ffffff;
+  --btn-hover: #006064;
+}
+
+/* =========================
+   ESTILOS GENERALES
+========================= */
+body {
+  background-color: var(--bg-body);
+  color: var(--text-primary);
+}
+
+.mat-card,
+.example-card {
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+}
+
+.mat-form-field-appearance-fill .mat-form-field-flex {
+  background-color: var(--bg-section);
+}
+
+/* BOTONES PROPIOS */
+.btn {
+  background-color: var(--btn-bg);
+  color: var(--btn-text);
+}
+
+.btn:hover {
+  background-color: var(--btn-hover);
+}

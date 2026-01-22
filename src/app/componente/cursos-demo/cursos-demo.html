@@ -1,0 +1,45 @@
+<div class="courses-page-container">
+  <mat-card class="page-header-card">
+    <mat-card-title>
+      Explora Nuestros Cursos
+      <mat-icon class="header-icon">library_books</mat-icon>
+    </mat-card-title>
+    <mat-card-subtitle>Encuentra el curso perfecto para ti por nombre y dificultad.</mat-card-subtitle>
+  </mat-card>
+
+  <div class="course-list-vertical">
+    <ng-container *ngIf="allCourses.length > 0; else noCourses">
+      <mat-card *ngFor="let curso of allCourses" class="course-panel mat-elevation-z3">
+        <div class="course-image-overlay"></div>
+        <mat-card-content class="panel-content">
+          <div class="header-section">
+            <h2 class="course-name">{{ curso.nombreCurso }}</h2>
+            <span class="difficulty-pill"
+                  [ngClass]="{
+                    'difficulty-basic': curso.dificultad === 'BÁSICO',
+                    'difficulty-intermediate': curso.dificultad === 'INTERMEDIO',
+                    'difficulty-advanced': curso.dificultad === 'AVANZADO'
+                  }">
+              {{ curso.dificultad === 'BÁSICO' ? 'Básico' :
+              curso.dificultad === 'INTERMEDIO' ? 'Intermedio' :
+                curso.dificultad === 'AVANZADO' ? 'Avanzado' :
+                  curso.dificultad }}
+            </span>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </ng-container>
+
+    <ng-template #noCourses>
+      <mat-card class="no-courses-card">
+        <mat-card-content>
+          <p class="no-courses-message">
+            Actualmente no hay cursos disponibles. ¡Vuelve pronto!
+          </p>
+          <mat-icon class="no-courses-icon">sentiment_dissatisfied</mat-icon>
+        </mat-card-content>
+      </mat-card>
+    </ng-template>
+  </div>
+</div>
+

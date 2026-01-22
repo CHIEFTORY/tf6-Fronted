@@ -1,0 +1,124 @@
+/* Contenedor principal de la tabla */
+.mat-elevation-z8 {
+  margin: 60px auto 30px auto; /* Aumenta el margen superior a 60px */ /* Centra la tabla y añade espacio arriba/abajo */
+  max-width: 90%; /* Limita el ancho de la tabla para legibilidad en pantallas grandes */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15), 0 2px 6px rgba(0, 0, 0, 0.1); /* Sombra mejorada */
+  border-radius: 8px; /* Bordes redondeados para la tabla */
+  overflow: hidden; /* Asegura que los bordes redondeados se apliquen al contenido */
+  background-color: #ffffff; /* Fondo blanco puro para la tabla */
+}
+
+/* Estilos de la tabla de Material */
+table.mat-table {
+  width: 100%; /* La tabla ocupa todo el ancho de su contenedor */
+  border-collapse: collapse; /* Elimina espacios entre celdas */
+  font-family: 'Roboto', sans-serif; /* Fuente consistente */
+
+}
+
+/* Encabezados de la tabla */
+th.mat-header-cell {
+  background-color: #3f51b5; /* Azul profundo de Material Design */
+  color: white; /* Texto blanco para los encabezados */
+  font-weight: 600; /* Negrita para los encabezados */
+  font-size: 0.95em;
+  padding: 16px 20px; /* Más padding para los encabezados */
+  text-align: left; /* Alineación del texto en los encabezados */
+}
+
+/* Celdas de la tabla */
+td.mat-cell {
+  padding: 12px 20px; /* Padding para las celdas */
+  border-bottom: 1px solid #e0e0e0; /* Separador sutil entre filas */
+  color: #424242; /* Color de texto más oscuro para las celdas */
+}
+
+
+tr.mat-row:nth-child(even) {
+  background-color: #f5f5f5;
+}
+
+/* Efecto hover en las filas */
+tr.mat-row:hover {
+  background-color: #e8eaf6;
+  cursor: pointer;
+}
+
+
+.mat-paginator {
+  padding: 10px 20px;
+  background-color: #ffffff; /* Fondo blanco */
+  border-top: 1px solid #e0e0e0; /* Separador con la tabla */
+  border-bottom-left-radius: 8px; /* Bordes redondeados para el paginador */
+  border-bottom-right-radius: 8px;
+  color: #424242;
+}
+
+
+.button-container {
+  display: flex;
+  justify-content: flex-start; /* Aligns the button to the left */
+  margin-top: 20px;
+  padding-left: 10px; /* Add some padding if the table has it too */
+  padding-bottom: 20px; /* Add space below the button */
+}
+
+.material-icons {
+  vertical-align: middle; /* Aligns icon vertically with text if any */
+  font-size: 18px; /* Adjust size as needed */
+  margin-right: 5px; /* Space between icon and text */
+}
+
+/* Estilos para el botón "Go back" */
+.button-container button {
+  padding: 10px 25px; /* Más padding para el botón */
+  font-size: 1.1em; /* Texto del botón más grande */
+  font-weight: 600; /* Negrita */
+  border-radius: 8px; /* Bordes ligeramente redondeados */
+  transition: all 0.3s ease; /* Transición suave para efectos hover */
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1); /* Sombra suave */
+  background-color: #78909C; /* Amarillo acento de Material Design */
+  color: white; /* Texto azul para contraste con el amarillo */
+}
+
+.button-container button:hover {
+  background-color: #607D8B; /* Amarillo ligeramente más oscuro al pasar el ratón */
+  transform: translateY(-2px); /* Ligero levantamiento al pasar el ratón */
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.2); /* Sombra más intensa al pasar el ratón */
+}
+
+/* Responsive design para pantallas pequeñas */
+@media (max-width: 768px) {
+  .mat-elevation-z8 {
+    margin: 20px 10px; /* Menos margen en pantallas pequeñas */
+    max-width: calc(100% - 20px); /* Ajuste del ancho */
+  }
+
+  th.mat-header-cell,
+  td.mat-cell {
+    padding: 10px 15px; /* Menos padding en celdas y encabezados */
+    font-size: 0.9em; /* Texto ligeramente más pequeño */
+  }
+
+  /* Ocultar algunas columnas en pantallas pequeñas si es necesario para evitar desbordamiento */
+  /* Por ejemplo:
+  .mat-column-videoUrl {
+    display: none;
+  }
+  */
+}
+
+/* Estilos específicos para el encabezado de ordenación (mat-sort-header) */
+.mat-sort-header-container {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.button-container {
+  display: flex;
+  justify-content: flex-start; /* Aligns the button to the left */
+  margin-top: 20px;
+  padding-left: 10px; /* Add some padding if the table has it too */
+  padding-bottom: 20px; /* Add space below the button */
+}

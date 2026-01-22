@@ -1,0 +1,97 @@
+<div class="main-container">
+
+  <mat-card class="page-header-card">
+    <mat-card-title>Mis Cursos Matriculados</mat-card-title>
+    <mat-card-subtitle>Aquí puedes ver y avanzar el progreso de tus cursos.</mat-card-subtitle>
+  </mat-card>
+
+  <mat-card class="filter-section-card" *ngIf="false">
+    <mat-form-field appearance="outline" class="username-filter-field">
+      <mat-label>Filtrar por Usuario</mat-label>
+      <input matInput placeholder="Ej. usuario123" [(ngModel)]="usernameFilter" (keyup.enter)="filterProgress()">
+      <mat-icon matSuffix>person_search</mat-icon>
+      <mat-hint>Introduce un nombre de usuario y pulsa Enter o haz clic en Buscar</mat-hint>
+    </mat-form-field>
+
+    <div class="filter-actions">
+      <button mat-raised-button color="primary" (click)="filterProgress()">
+        <mat-icon>search</mat-icon> Buscar Cursos
+      </button>
+      <button mat-button color="basic" (click)="clearFilter()">
+        <mat-icon>refresh</mat-icon> Limpiar Filtro
+      </button>
+    </div>
+  </mat-card>
+
+  <div *ngIf="!busquedaRealizada" class="info-message loading-state">
+    <mat-icon class="info-icon">hourglass_empty</mat-icon>
+    <span>Cargando tus cursos...</span>
+  </div>
+
+  <div *ngIf="busquedaRealizada && cursosMatriculados.length === 0" class="info-message no-results">
+    <mat-icon class="info-icon">info</mat-icon>
+    <span>No se encontraron cursos matriculados para tu usuario.</span>
+  </div>
+
+  <div *ngIf="cursosMatriculados.length > 0" class="course-list-container">
+    <div class="course-item-wrapper" *ngFor="let progreso of cursosMatriculados">
+      <mat-card class="course-item-card" *ngIf="progreso.curso">
+        <mat-card-header>
+          <mat-card-title class="course-title">{{ progreso.curso.nombreCurso }}</mat-card-title>
+          <mat-card-subtitle class="course-description">{{ progreso.curso.descripcion }}</mat-card-subtitle>
+        </mat-card-header>
+
+        <mat-card-content class="course-details-content">
+          <mat-list dense>
+            <mat-list-item>
+              <mat-icon matListItemIcon>event</mat-icon>
+              <div matListItemTitle>Inscrito el:</div>
+              <div matListItemLine>{{ progreso.fechaInscripcion | date:'dd/MM/yyyy' }}</div>
+            </mat-list-item>
+            <mat-list-item>
+              <mat-icon matListItemIcon>trending_up</mat-icon>
+              <div matListItemTitle>Estado:</div>
+              <div matListItemLine>
+                <span [ngClass]="{
+                  'status-completed': progreso.estado === 'COMPLETADO',
+                  'status-in-progress': progreso.estado === 'EN_PROGRESO',
+                  'status-pending': progreso.estado === 'PENDIENTE'
+                }">
+                  {{ progreso.estado }}
+                </span>
+              </div>
+            </mat-list-item>
+
+            <div class="asesores-section" *ngIf="(progreso.curso?.asesores ?? []).length > 0">
+              <mat-icon>support_agent</mat-icon>
+              <div>
+                <strong>Asesores:</strong>
+                <ul class="asesores-list">
+                  <li *ngFor="let asesor of progreso.curso.asesores">
+                    {{ asesor.nombreCompleto }} - {{ asesor.correo }}
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="asesores-section" *ngIf="(progreso.curso?.asesores ?? []).length === 0">
+              <mat-icon>support_agent</mat-icon>
+              <div>No hay asesores asignados.</div>
+            </div>
+
+          </mat-list>
+        </mat-card-content>
+
+        <mat-card-actions align="end" class="card-actions-buttons">
+          <button mat-raised-button color="primary" [routerLink]="['/leccion-user', progreso.curso.id]">
+            Ver Lecciones
+          </button>
+          <button mat-raised-button color="accent"
+                  *ngIf="progreso.estado !== 'COMPLETADO'"
+                  (click)="onMarcarComoCompletado(progreso)">
+            <mat-icon>check_circle</mat-icon> Marcar como Completado
+          </button>
+        </mat-card-actions>
+      </mat-card>
+    </div>
+  </div>
+</div>

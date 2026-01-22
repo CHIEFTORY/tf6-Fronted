@@ -1,0 +1,22 @@
+<div class="ranking-intro">
+  <h1>🏆 Nuestros Estudiantes Más Comprometidos</h1>
+  <p>Celebramos el esfuerzo y la constancia de quienes más avanzan en sus cursos. ¡Inspírate y alcanza lo más alto del ranking!</p>
+</div>
+
+<div class="ranking-container">
+  <div class="ranking-card" *ngFor="let item of dataSource.data; let i = index" [ngClass]="getRankClass(i)">
+
+  <div class="rank-badge">
+      <span *ngIf="i < 3" class="medal-icon">
+        {{ getMedalIcon(i) }}
+      </span>
+      <span *ngIf="i >= 3" class="rank-number">#{{ i + 1 }}</span>
+    </div>
+
+    <div class="user-info">
+      <h3>{{ item.user.username }}</h3>
+      <p>Puntos: <strong>{{ item.puntos }}</strong></p>
+    </div>
+  </div>
+</div>
+

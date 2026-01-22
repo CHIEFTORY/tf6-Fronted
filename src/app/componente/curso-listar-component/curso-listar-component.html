@@ -1,0 +1,79 @@
+<div class="courses-intro-container mat-elevation-z2">
+  <h1 class="mat-display-1">¡Desbloquea tu Potencial con Conectados+! 🚀</h1>
+  <p class="mat-body-1">
+    En **Conectados+**, creemos que el conocimiento es tu superpoder. Prepárate para transformar tu futuro con nuestra selección de cursos diseñados para inspirar, educar y, sobre todo, conectarte con las habilidades del mañana.
+  </p>
+  <p class="mat-body-2 highlight-text">
+    Explora la tabla a continuación y encuentra el camino que te llevará a tu próxima gran aventura de aprendizaje. ¡Tu crecimiento comienza aquí!
+  </p>
+</div>
+
+<div class="mat-elevation-z8">
+  <table mat-table [dataSource]="dataSource" matSort>
+
+    <!-- Position Column -->
+    <ng-container matColumnDef="id">
+      <th mat-header-cell *matHeaderCellDef> Id </th>
+      <td mat-cell *matCellDef="let element"> {{element.id}} </td>
+    </ng-container>
+
+    <!-- Name Column -->
+    <ng-container matColumnDef="nombreCurso">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> Nombre </th>
+      <td mat-cell *matCellDef="let element"> {{element.nombreCurso}} </td>
+    </ng-container>
+
+    <!-- Fecha Column -->
+    <ng-container matColumnDef="descripcion">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> Descripcion </th>
+      <td mat-cell *matCellDef="let element"> {{element.descripcion}} </td>
+    </ng-container>
+
+    <!-- Symbol Column -->
+    <ng-container matColumnDef="dificultad">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> Dificultad </th>
+      <td mat-cell *matCellDef="let element"> {{element.dificultad}} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="fechaRegistrada">
+      <th mat-header-cell *matHeaderCellDef> Fecha Registro </th>
+      <td mat-cell *matCellDef="let element"> {{element.fechaRegistrada|date:'dd/MM/yyyy'}} </td>
+    </ng-container>
+
+
+     <ng-container matColumnDef="accion01">
+       <th mat-header-cell *matHeaderCellDef> Editar </th>
+       <td mat-cell *matCellDef="let element">
+         <button mat-raised-button color="primary"
+                 [routerLink]="['/nuevo-edit',element.id]">
+           <span class="material-icons">update</span> </button>
+       </td>
+     </ng-container>
+
+     <ng-container matColumnDef="accion02">
+       <th mat-header-cell *matHeaderCellDef> Eliminar </th>
+       <td mat-cell *matCellDef="let element">
+         <button mat-raised-button color="warn" (click)="deleteCurso(element.id)">
+           <span class="material-icons">delete</span>
+         </button>
+       </td>
+     </ng-container>
+
+
+     <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+     <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+
+   </table>
+
+   <mat-paginator [pageSizeOptions]="[5, 10, 20]"
+                  showFirstLastButtons
+                  aria-label="Select page of periodic elements">
+   </mat-paginator>
+ </div>
+
+<div class="button-container">
+  <button mat-raised-button color="accent" routerLink="/mantenimiento">
+    Regresar a Mantenimiento
+  </button>
+</div>

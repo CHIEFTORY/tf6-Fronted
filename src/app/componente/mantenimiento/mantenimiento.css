@@ -1,0 +1,112 @@
+.mantenimiento-container {
+  max-width: 900px;
+  margin: 40px auto;
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  padding: 30px;
+}
+
+.mantenimiento-container h2 {
+  color: var(--text-secondary);
+  margin-bottom: 30px;
+  font-family: 'Arial', sans-serif;
+}
+
+/* Grid principal */
+.mantenimiento-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+/* Columnas */
+.column-group {
+  flex: 1;
+  min-width: 300px;
+  background-color: var(--bg-section);
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+  border: 1px solid var(--border-color);
+}
+
+.column-group h3 {
+  color: var(--text-secondary);
+  margin-bottom: 25px;
+  font-size: 1.6em;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 10px;
+}
+
+/* Secciones internas */
+.entity-section {
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px dashed var(--border-color);
+}
+
+.entity-section:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+.entity-section h4 {
+  color: var(--text-muted);
+  margin-bottom: 15px;
+  font-size: 1.3em;
+}
+
+/* Listas */
+.entity-section ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.entity-section li {
+  width: 100%;
+}
+
+/* Botones */
+.btn {
+  display: block;
+  padding: 12px 25px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: bold;
+  font-family: 'Arial', sans-serif;
+  text-align: center;
+  background-color: var(--btn-bg);
+  color: var(--btn-text);
+  border: 2px solid var(--btn-bg);
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn:hover {
+  background-color: var(--btn-hover);
+  border-color: var(--btn-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .mantenimiento-grid {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .column-group {
+    min-width: unset;
+    width: 100%;
+  }
+}
